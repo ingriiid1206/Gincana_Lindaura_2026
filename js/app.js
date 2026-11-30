@@ -221,7 +221,7 @@ function renderPlacar() {
               </div>
               <small></small>
               <div class="bar"><i></i></div>
-              <button type="button" class="lnk" data-info="${team.id}">Detalhes da Turma</button>
+              <button type="button" class="lnk" data-info="${team.id}">Ver detalhes</button>
             </div>
             <div class="pt"><span class="n">0</span><small>pontos</small></div>
           </div>`
@@ -232,22 +232,22 @@ function renderPlacar() {
         <section>
           <div class="level-header">
             <h2>Nível ${level === 1 ? 'I' : 'II'}</h2>
-            <span class="level-sub">${level === 1 ? '6º e 7º anos' : '8º e 9º anos'}</span>
+            <span class="level-badge">${level === 1 ? '6º e 7º anos' : '8º e 9º anos'}</span>
           </div>
           <div class="board" style="height:${SLOT_HEIGHT * 4}px">${cardsHtml}</div>
         </section>`;
     })
     .join('');
 
-  return `
-    ${summary}
-    ${ticker}
-    <div class="grid">${boards}</div>
-    <div class="tools">
-      <button type="button" id="btn-placar-telao">⛶ Abrir Modo Telão</button>
-      <button type="button" id="btn-placar-refresh">🔄 Atualizar Placar</button>
-    </div>
-  `;
+    return `
+      ${summary}
+      ${ticker}
+      <div class="grid">${boards}</div>
+      <div class="tools">
+        <button type="button" id="btn-placar-telao">⛶ Abrir Modo Telão</button>
+        <button type="button" id="btn-placar-refresh">🔄 Atualizar Placar</button>
+      </div>
+    `;
 }
 
 function paintBoard() {
