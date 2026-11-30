@@ -1,0 +1,10 @@
+{
+  "name": "gincana-lindaura-2026",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Placar ao vivo da Gincana Cultural Interclasses 2026 - Escola Municipal Lindaura Silva",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

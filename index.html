@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Placar ao vivo e lançamento de notas da Gincana Cultural Interclasses 2026 - Escola Municipal Lindaura Silva.">
+  <title>Gincana Cultural Interclasses 2026 · E.M. Lindaura Silva</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-size='36'%3E%F0%9F%8F%86%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="status-group">
+        <span id="sync-badge" class="pill pill-muted" title="Status de sincronização">🟡 Modo Local</span>
+        <button type="button" id="auth-badge" class="pill pill-lock" title="Status do acesso de jurado">🔒 Somente Leitura</button>
+      </div>
+      <div class="action-group">
+        <button id="btn-sound" class="icon-btn" type="button" title="Ativar/desativar sons" aria-label="Alternar sons">🔊</button>
+        <button id="btn-theme" class="icon-btn" type="button" title="Alternar tema claro/escuro" aria-label="Alternar tema">🌙</button>
+        <button id="btn-telao" class="icon-btn icon-btn-label" type="button" title="Abrir em tela cheia para projetor">⛶ Telão</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-tag">Escola Municipal Lindaura Silva</div>
+    <h1>Gincana Cultural Interclasses 2026</h1>
+    <p>Convivência e Empatia · Placar Interativo em Tempo Real</p>
+  </header>
+
+  <nav id="nav" aria-label="Navegação principal"></nav>
+
+  <main id="app"></main>
+
+  <button id="exit-telao" class="exit-telao" type="button" hidden>✕ Sair do Modo Telão</button>
+
+  <dialog id="dlg"></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
