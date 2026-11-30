@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 
-const DEFAULT_ADMIN_PASSWORD = 'Lindaura@2026';
+const DEFAULT_ADMIN_PASSWORD = '@SENHAINFO84';
 const DEFAULT_AUTH_SECRET = 'gincana-lindaura-2026-hmac-secret';
 const TOKEN_TTL_MS = 12 * 60 * 60 * 1000; // 12 horas
 

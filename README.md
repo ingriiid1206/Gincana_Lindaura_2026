@@ -4,7 +4,7 @@ Placar interativo ao vivo, checklist de tarefas bônus, histórico filtrável e 
 
 ## 🔐 Senha de Acesso dos Jurados
 
-- **Senha padrão:** `Lindaura@2026`
+- **Senha padrão:** `@SENHAINFO84`
 - Quem não tiver a senha pode visualizar o **Placar**, **Provas & Regras**, **Detalhes da Turma** e **Histórico** normalmente (somente leitura).
 - Apenas quem informar a senha consegue **lançar pontos**, **excluir lançamentos**, **importar backup** ou **resetar a gincana**.
 - No Vercel, você pode alterar essa senha a qualquer momento criando a variável de ambiente `ADMIN_PASSWORD`.
@@ -54,7 +54,7 @@ Placar interativo ao vivo, checklist de tarefas bônus, histórico filtrável e 
 ### 2. Publicar no Vercel
 1. Acesse [vercel.com](https://vercel.com) e importe este repositório do GitHub (`Gincana_Lindaura_2026`).
 2. Em **Environment Variables**, adicione:
-   - `ADMIN_PASSWORD` = `Lindaura@2026` *(ou outra senha de sua preferência)*
+   - `ADMIN_PASSWORD` = `@SENHAINFO84` *(ou outra senha de sua preferência)*
    - `AUTH_SECRET` = *(qualquer texto longo e aleatório)*
    - `SUPABASE_URL` = *(URL do seu projeto Supabase)*
    - `SUPABASE_SERVICE_ROLE_KEY` = *(chave `service_role` do Supabase)*

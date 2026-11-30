@@ -1,7 +1,7 @@
 const LOCAL_STORAGE_KEY = 'gincana2026';
 const SESSION_TOKEN_KEY = 'gincana_admin_token';
 const LOCAL_SALT = 'gincana-lindaura-2026:';
-const LOCAL_PASSWORD_HASH = '7c9ee36f937d6cc9127c895ede3d309c8f94392bb621130046dbe300fa069cd9';
+const LOCAL_PASSWORD_HASH = 'c90931cb4027732a61507921383c4b66cc2b46b44d7a3624eacae0dfd01c0ada';
 
 let backendMode = 'local'; // 'supabase' | 'local'
 let apiAuthAvailable = false;

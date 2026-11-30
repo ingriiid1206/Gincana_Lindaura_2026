@@ -33,13 +33,13 @@ function createMockRes() {
 }
 
 test('default password matches client fallback SHA-256 hash', () => {
-  const clientExpected = '7c9ee36f937d6cc9127c895ede3d309c8f94392bb621130046dbe300fa069cd9';
+  const clientExpected = 'c90931cb4027732a61507921383c4b66cc2b46b44d7a3624eacae0dfd01c0ada';
   const actual = crypto
     .createHash('sha256')
-    .update('gincana-lindaura-2026:Lindaura@2026')
+    .update('gincana-lindaura-2026:@SENHAINFO84')
     .digest('hex');
   assert.equal(actual, clientExpected);
-  assert.equal(verifyPassword('Lindaura@2026'), true);
+  assert.equal(verifyPassword('@SENHAINFO84'), true);
   assert.equal(verifyPassword('senha-errada'), false);
 });
 
@@ -57,7 +57,7 @@ test('auth handler rejects wrong password and accepts valid password', async () 
   assert.equal(badRes.body.ok, false);
 
   const okRes = createMockRes();
-  await authHandler({ method: 'POST', body: { password: 'Lindaura@2026' }, headers: {} }, okRes);
+  await authHandler({ method: 'POST', body: { password: '@SENHAINFO84' }, headers: {} }, okRes);
   assert.equal(okRes.statusCode, 200);
   assert.equal(okRes.body.ok, true);
   assert.ok(okRes.body.token);
