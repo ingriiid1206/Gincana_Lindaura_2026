@@ -101,15 +101,23 @@ export function getSupabaseConfig() {
   return { url, key };
 }
 
+export function buildSupabaseHeaders(key, extraHeaders = {}) {
+  const headers = {
+    apikey: key,
+    'Content-Type': 'application/json',
+    ...extraHeaders
+  };
+  // Chaves modernas (sb_secret_...) não são JWT; enviá-las em Authorization: Bearer causa 401 no PostgREST.
+  if (!String(key).startsWith('sb_secret_')) {
+    headers.Authorization = `Bearer ${key}`;
+  }
+  return headers;
+}
+
 export async function supabaseFetch(config, path, options = {}) {
   const response = await fetch(`${config.url}/rest/v1/${path}`, {
     method: options.method || 'GET',
-    headers: {
-      apikey: config.key,
-      Authorization: `Bearer ${config.key}`,
-      'Content-Type': 'application/json',
-      ...(options.headers || {})
-    },
+    headers: buildSupabaseHeaders(config.key, options.headers || {}),
     body: options.body ? JSON.stringify(options.body) : undefined
   });
 

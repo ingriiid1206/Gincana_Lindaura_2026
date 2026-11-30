@@ -6,6 +6,7 @@ import {
   verifyPassword,
   createSessionToken,
   verifySessionToken,
+  buildSupabaseHeaders,
   mapRowToEntry,
   mapEntryToRow
 } from '../api/_utils.js';
@@ -122,4 +123,14 @@ test('row mapping preserves fields accurately', () => {
     note: 'Prof. Vandigelma',
     created_at: '2026-11-30T20:00:00.000Z'
   });
+});
+
+test('buildSupabaseHeaders omits Bearer header for modern sb_secret_ keys', () => {
+  const modernHeaders = buildSupabaseHeaders('sb_secret_abc123');
+  assert.equal(modernHeaders.apikey, 'sb_secret_abc123');
+  assert.equal(modernHeaders.Authorization, undefined);
+
+  const legacyHeaders = buildSupabaseHeaders('eyJhbGciOiJIUzI1NiJ9.legacy');
+  assert.equal(legacyHeaders.apikey, 'eyJhbGciOiJIUzI1NiJ9.legacy');
+  assert.equal(legacyHeaders.Authorization, 'Bearer eyJhbGciOiJIUzI1NiJ9.legacy');
 });
